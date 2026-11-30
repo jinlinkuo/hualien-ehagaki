@@ -839,7 +839,7 @@ const GROUPS = [
   L.polyline(arc(P.hualien, P.kanazawa, -0.12), { color: blue, weight: 3, dashArray: '7 7' }).addTo(map)
     .bindTooltip('1943　花蓮港 → 金澤（3.4 寄出；實際郵路未詳）', { sticky: true });
   const dot = (ll, color, r, fill) => L.circleMarker(ll, { radius: r, color, weight: 2, fillColor: fill ? color : '#fff', fillOpacity: 1 });
-  dot(P.hualien, '#1c1b18', 7, true).addTo(map).bindTooltip('花蓮港（寄出地）', { permanent: true, direction: 'left', offset: [-8, 0] });
+  dot(P.hualien, '#1c1b18', 7, true).addTo(map).bindTooltip('花蓮港（寄出地）', { permanent: true, direction: 'right', offset: [8, 0] });
   dot(P.sendai, red, 7, true).addTo(map).bindTooltip('宮城縣仙台', { permanent: true, direction: 'right', offset: [8, 0] });
   dot(P.kanazawa, blue, 7, true).addTo(map).bindTooltip('石川縣金澤', { permanent: true, direction: 'left', offset: [-8, 0] });
   dot(P.keelung, red, 5, false).addTo(map).bindTooltip('基隆（轉運節點，本文）', { direction: 'right' });
