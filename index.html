@@ -821,8 +821,8 @@ const GROUPS = [
     sendai: [38.27, 140.87], kanazawa: [36.56, 136.65]
   };
   const map = L.map(el, { scrollWheelZoom: false, zoomSnap: 0.25, attributionControl: true });
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>', subdomains: 'abcd', maxZoom: 10
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors', maxZoom: 10
   }).addTo(map);
   function arc(a, b, bend) {
     const pts = [], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
@@ -844,7 +844,7 @@ const GROUPS = [
   dot(P.kanazawa, blue, 7, true).addTo(map).bindTooltip('石川縣金澤', { permanent: true, direction: 'left', offset: [-8, 0] });
   dot(P.keelung, red, 5, false).addTo(map).bindTooltip('基隆（轉運節點，本文）', { direction: 'right' });
   dot(P.kobe, red, 5, false).addTo(map).bindTooltip('神戶（轉運節點，本文）', { direction: 'bottom' });
-  map.fitBounds(L.latLngBounds([P.hualien, P.sendai, P.kanazawa, P.kobe]).pad(0.12));
+  map.fitBounds(L.latLngBounds([P.hualien, P.sendai, P.kanazawa, P.kobe, [22.6, 118.5], [39.5, 144.5]]));
 })();
 
 /* ---------- 燈箱 ---------- */
